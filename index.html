@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFA-2 — Калькулятор</title>
+<meta name="description" content="Калькулятор шкалы SOFA-2 (Sequential Organ Failure Assessment) для оценки органной дисфункции у пациентов в критических состояниях. JAMA 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 10h12M8 14h8M8 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="22" cy="18" r="3" fill="currentColor" opacity="0.3"/>
+        </svg>
+        <div>
+          <h1 class="logo-title">SOFA-2</h1>
+          <p class="logo-subtitle">Sequential Organ Failure Assessment</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-reset" id="resetBtn" title="Сбросить все значения">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Сброс</span>
+        </button>
+        <button data-theme-toggle aria-label="Переключить тему" class="btn-theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Total Score Card -->
+    <section class="score-card" id="scoreCard">
+      <div class="score-ring-container">
+        <svg class="score-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-border)" stroke-width="8"/>
+          <circle id="scoreArc" cx="60" cy="60" r="52" fill="none" stroke="var(--color-primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="score-value" id="totalScore">0</div>
+      </div>
+      <div class="score-meta">
+        <div class="score-label">Общий балл SOFA-2</div>
+        <div class="score-range">из 24 возможных</div>
+        <div class="score-interpretation" id="interpretation">Выберите значения для каждой системы органов</div>
+      </div>
+    </section>
+
+    <!-- Organ System Cards -->
+    <div class="organs-grid">
+
+      <!-- BRAIN -->
+      <section class="organ-card" data-organ="brain">
+        <div class="organ-header">
+          <div class="organ-icon brain-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8 2 5 5.5 5 9c0 2 .5 3.5 1.5 5C5.5 16 5 18 5 19c0 1.5 1 3 3 3 1 0 2-.5 2.5-1.5.5 1 1.5 1.5 2.5 1.5s2-.5 2.5-1.5C16 21.5 17 22 18 22c2 0 3-1.5 3-3 0-1-.5-3-1.5-5 1-1.5 1.5-3 1.5-5 0-3.5-3-7-7-7z"/>
+              <path d="M12 2v20M9 5c0 2 3 3 3 5M15 5c0 2-3 3-3 5M8 13c2 0 3 1.5 4 3M16 13c-2 0-3 1.5-4 3"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Головной мозг</h2>
+            <span class="organ-param">GCS / Моторный ответ</span>
+          </div>
+          <div class="organ-score" id="brainScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="brain" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">GCS 15 (или показывает знаки: &laquo;палец вверх&raquo;, кулак, &laquo;peace&raquo;)</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="brain" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">GCS 13–14, или локализация на боль<sup>a</sup>, или препараты для лечения делирия<sup>b</sup></span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="brain" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">GCS 9–12, или отдёргивание на боль</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="brain" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">GCS 6–8, или сгибание на боль</span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="brain" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">GCS 3–5, или разгибание / отсутствие ответа на боль, генерализованный миоклонус</span>
+          </label>
+        </div>
+        <div class="organ-footnotes">
+          <p><sup>a</sup> Для седатированных — использовать последнее значение GCS до седации. Если GCS до седации неизвестен — 0 баллов.</p>
+          <p><sup>b</sup> Если пациент получает препараты для лечения делирия — минимум 1 балл, даже при GCS 15.</p>
+        </div>
+      </section>
+
+      <!-- RESPIRATORY -->
+      <section class="organ-card" data-organ="respiratory">
+        <div class="organ-header">
+          <div class="organ-icon resp-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v8"/>
+              <path d="M8 12c-2 0-4 2-4 4s1 4 4 4c2 0 3-1 4-3"/>
+              <path d="M16 12c2 0 4 2 4 4s-1 4-4 4c-2 0-3-1-4-3"/>
+              <circle cx="12" cy="3" r="1.5"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Дыхание</h2>
+            <span class="organ-param">PaO₂/FiO₂ (или SpO₂/FiO₂)</span>
+          </div>
+          <div class="organ-score" id="respiratoryScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="respiratory" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">PaO₂/FiO₂ &gt; 300 мм рт.ст. (&gt;40 кПа)</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="respiratory" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">PaO₂/FiO₂ ≤ 300 мм рт.ст. (≤40 кПа)</span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="respiratory" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">PaO₂/FiO₂ ≤ 225 мм рт.ст. (≤30 кПа)</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="respiratory" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">PaO₂/FiO₂ ≤ 150 мм рт.ст. (≤20 кПа) <strong>+</strong> респираторная поддержка<sup>c</sup></span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="respiratory" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">PaO₂/FiO₂ ≤ 75 мм рт.ст. (≤10 кПа) <strong>+</strong> респ. поддержка или ЭКМО<sup>d</sup></span>
+          </label>
+        </div>
+        <div class="organ-footnotes">
+          <p><sup>c</sup> Респираторная поддержка: HFNC, CPAP, BiPAP, НИВ, инвазивная ИВЛ, домашняя вентиляция. Без поддержки — макс. 2 балла.</p>
+          <p><sup>d</sup> ЭКМО по респираторным показаниям — 4 балла. SpO₂/FiO₂ при SpO₂ &lt; 98%: 0 = &gt;300; 1 = ≤300; 2 = ≤250; 3 = ≤200 + поддержка; 4 = ≤120 + поддержка/ЭКМО.</p>
+        </div>
+      </section>
+
+      <!-- CARDIOVASCULAR -->
+      <section class="organ-card" data-organ="cardiovascular">
+        <div class="organ-header">
+          <div class="organ-icon cardio-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+              <path d="M3 12h4l2-3 3 6 2-3h4" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Сердечно-сосудистая</h2>
+            <span class="organ-param">АДср / Вазопрессоры</span>
+          </div>
+          <div class="organ-score" id="cardiovascularScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="cardiovascular" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">АДср ≥ 70 мм рт.ст., без вазопрессоров/инотропов</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="cardiovascular" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">АДср &lt; 70 мм рт.ст., без вазопрессоров/инотропов</span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="cardiovascular" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">Низкие дозы: ΣНА+А ≤ 0,2 мкг/кг/мин<sup>e</sup> или любая доза других вазопрессоров/инотропов</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="cardiovascular" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">Средние дозы: ΣНА+А &gt;0,2–≤0,4 мкг/кг/мин<sup>e</sup> или низкие + другие вазопрессоры/инотропы</span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="cardiovascular" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">Высокие дозы: ΣНА+А &gt;0,4 мкг/кг/мин<sup>e</sup>, или средние + другие, или мех. поддержка<sup>f</sup></span>
+          </label>
+        </div>
+        <div class="organ-footnotes">
+          <p><sup>e</sup> Сумма норадреналина и адреналина (в пересчёте на основание). Инфузия ≥ 1 часа. Дофамин (единственный): 2 = &gt;20; 3 = &gt;20–40; 4 = &gt;40 мкг/кг/мин.</p>
+          <p><sup>f</sup> Механическая поддержка: ВА-ЭКМО, ВАБК, LVAD, микроаксиальный насос. Без вазопрессоров — MAP: 0 = ≥70; 1 = 60–69; 2 = 50–59; 3 = 40–49; 4 = &lt;40.</p>
+        </div>
+      </section>
+
+      <!-- LIVER -->
+      <section class="organ-card" data-organ="liver">
+        <div class="organ-header">
+          <div class="organ-icon liver-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12c0-4 2-8 8-8s8 3 8 7c0 3-2 5-5 5h-2c-2 0-3 1-3 3v1c0 1-1 2-2 2-2 0-4-2-4-5z"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Печень</h2>
+            <span class="organ-param">Общий билирубин</span>
+          </div>
+          <div class="organ-score" id="liverScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="liver" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">≤ 1,2 мг/дл (≤ 20,5 мкмоль/л)</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="liver" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">&gt; 1,2 — ≤ 3,0 мг/дл (&gt;20,5 — ≤51,3 мкмоль/л)</span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="liver" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">&gt; 3,0 — ≤ 6,0 мг/дл (&gt;51,3 — ≤102,6 мкмоль/л)</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="liver" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">&gt; 6,0 — ≤ 12,0 мг/дл (&gt;102,6 — ≤205 мкмоль/л)</span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="liver" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">&gt; 12,0 мг/дл (&gt;205 мкмоль/л)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- KIDNEY -->
+      <section class="organ-card" data-organ="kidney">
+        <div class="organ-header">
+          <div class="organ-icon kidney-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3C5 3 3 6 3 9c0 2 .5 3 2 4-1.5 1-2 3-2 5 0 2.5 2 4 5 4 2 0 3.5-1 4-3"/>
+              <path d="M16 3c3 0 5 3 5 6 0 2-.5 3-2 4 1.5 1 2 3 2 5 0 2.5-2 4-5 4-2 0-3.5-1-4-3"/>
+              <path d="M12 7v10"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Почки</h2>
+            <span class="organ-param">Креатинин / Диурез</span>
+          </div>
+          <div class="organ-score" id="kidneyScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="kidney" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">Креатинин ≤ 1,2 мг/дл (≤ 110 мкмоль/л)</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="kidney" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">Креатинин &gt;1,2 — ≤2,0 мг/дл (&gt;110 — ≤170 мкмоль/л) или диурез &lt;0,5 мл/кг/ч за 6–12 ч</span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="kidney" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">Креатинин &gt;2,0 — ≤3,5 мг/дл (&gt;170 — ≤300 мкмоль/л) или диурез &lt;0,5 мл/кг/ч ≥12 ч</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="kidney" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">Креатинин &gt;3,5 мг/дл (&gt;300 мкмоль/л), или диурез &lt;0,3 мл/кг/ч ≥24 ч, или анурия ≥12 ч</span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="kidney" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">Получает или соответствует критериям ЗПТ (включая хронический диализ)<sup>g</sup></span>
+          </label>
+        </div>
+        <div class="organ-footnotes">
+          <p><sup>g</sup> Если ЗПТ недоступна / отложена — 4 балла при: креатинин &gt;1,2 мг/дл или олигурия &gt;0,3 мл/кг/ч &gt;6 ч + K⁺ ≥ 6,0 ммоль/л или pH ≤ 7,20 с HCO₃⁻ ≤ 12 ммоль/л.</p>
+        </div>
+      </section>
+
+      <!-- HEMOSTASIS -->
+      <section class="organ-card" data-organ="hemostasis">
+        <div class="organ-header">
+          <div class="organ-icon hemo-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l-4 8c-1.5 3 0 6 2 8s3 3 2 4"/>
+              <path d="M12 2l4 8c1.5 3 0 6-2 8s-3 3-2 4"/>
+              <circle cx="12" cy="14" r="3"/>
+            </svg>
+          </div>
+          <div class="organ-title-group">
+            <h2 class="organ-name">Гемостаз</h2>
+            <span class="organ-param">Тромбоциты, ×10³/мкл</span>
+          </div>
+          <div class="organ-score" id="hemostasisScore">0</div>
+        </div>
+        <div class="organ-options">
+          <label class="option selected" data-value="0">
+            <input type="radio" name="hemostasis" value="0" checked>
+            <span class="option-score">0</span>
+            <span class="option-text">&gt; 150 ×10³/мкл</span>
+          </label>
+          <label class="option" data-value="1">
+            <input type="radio" name="hemostasis" value="1">
+            <span class="option-score">1</span>
+            <span class="option-text">≤ 150 ×10³/мкл</span>
+          </label>
+          <label class="option" data-value="2">
+            <input type="radio" name="hemostasis" value="2">
+            <span class="option-score">2</span>
+            <span class="option-text">≤ 100 ×10³/мкл</span>
+          </label>
+          <label class="option" data-value="3">
+            <input type="radio" name="hemostasis" value="3">
+            <span class="option-score">3</span>
+            <span class="option-text">≤ 80 ×10³/мкл</span>
+          </label>
+          <label class="option" data-value="4">
+            <input type="radio" name="hemostasis" value="4">
+            <span class="option-score">4</span>
+            <span class="option-text">≤ 50 ×10³/мкл</span>
+          </label>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Reference -->
+    <section class="reference-section">
+      <h3>Источник</h3>
+      <p>Ranzani OT, Singer M, Salluh JIF, et al. <em>Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score.</em> JAMA. 2025;334(23):2090–2103. <a href="https://doi.org/10.1001/jama.2025.20516" target="_blank" rel="noopener">doi:10.1001/jama.2025.20516</a></p>
+      <p class="disclaimer">Данный калькулятор предназначен исключительно для справочных и образовательных целей. Не является заменой клинического суждения.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
